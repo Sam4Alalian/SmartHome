@@ -9,6 +9,12 @@
             washer.StartWash();
             washer.StopWash();
             washer.PrintWashEnergy();
+
+            Refrigerator refrigerator = new Refrigerator("Samsung", 4);
+
+            refrigerator.StartCooling();
+            refrigerator.StopCooling();
+            refrigerator.PrintCoolingEnergy();
         }
     }
 }

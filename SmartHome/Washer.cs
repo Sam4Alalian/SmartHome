@@ -29,6 +29,5 @@ namespace SmartHome
         {
             Console.WriteLine($"{Brand} washer has a daily consumption of 1.2 kWh!");
         }
-
     }
 }
