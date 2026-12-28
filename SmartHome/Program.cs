@@ -20,6 +20,7 @@
             devices.Add(robotVacuum);
 
             RunMorningRoutine(devices);
+            ReportAllEnergy(devices);
         }
 
         static void RunMorningRoutine(List<object> devices)
@@ -49,6 +50,33 @@
                     RobotVacuum robotVacuum = (RobotVacuum)device;
                     robotVacuum.StartCleaning();
                     robotVacuum.StopCleaning();
+                }
+            }
+        }
+
+        static void ReportAllEnergy(List<object> devices)
+        {
+            foreach (object device in devices)
+            {
+                if (device is Washer)
+                {
+                    Washer washer = (Washer)device;
+                    washer.PrintWashEnergy();
+                }
+                else if (device is Refrigerator)
+                {
+                    Refrigerator refrigerator = (Refrigerator)device;
+                    refrigerator.PrintCoolingEnergy();
+                }
+                else if (device is Oven)
+                {
+                    Oven oven = (Oven)device;
+                    oven.PrintHeatingEnergy();
+                }
+                else if (device is RobotVacuum)
+                {
+                    RobotVacuum robotVacuum = (RobotVacuum)device;
+                    robotVacuum.PrintCleaningEnergy();
                 }
             }
         }
