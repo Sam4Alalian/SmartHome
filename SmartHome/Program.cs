@@ -58,9 +58,8 @@
         {
             foreach (object device in devices)
             {
-                if (device is Washer)
+                if (device is Washer washer)
                 {
-                    Washer washer = (Washer)device;
                     washer.PrintWashEnergy();
                 }
                 else if (device is Refrigerator)
