@@ -15,6 +15,12 @@
             refrigerator.StartCooling();
             refrigerator.StopCooling();
             refrigerator.PrintCoolingEnergy();
+
+            Oven oven = new Oven("Electrolux", 250);
+
+            oven.StartHeating();
+            oven.StopHeating();
+            oven.PrintHeatingEnergy();
         }
     }
 }
