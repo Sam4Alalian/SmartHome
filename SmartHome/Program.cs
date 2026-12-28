@@ -6,27 +6,51 @@
         {
             Washer washer = new Washer("LG", 8);
 
-            washer.StartWash();
-            washer.StopWash();
-            washer.PrintWashEnergy();
-
             Refrigerator refrigerator = new Refrigerator("Samsung", 4);
-
-            refrigerator.StartCooling();
-            refrigerator.StopCooling();
-            refrigerator.PrintCoolingEnergy();
 
             Oven oven = new Oven("Electrolux", 250);
 
-            oven.StartHeating();
-            oven.StopHeating();
-            oven.PrintHeatingEnergy();
-
             RobotVacuum robotVacuum = new RobotVacuum("Xiaomi", 80);
 
-            robotVacuum.StartCleaning();
-            robotVacuum.StopCleaning();
-            robotVacuum.PrintCleaningEnergy();
+            List<object> devices = new();
+
+            devices.Add(washer);
+            devices.Add(refrigerator);
+            devices.Add(oven);
+            devices.Add(robotVacuum);
+
+            RunMorningRoutine(devices);
+        }
+
+        static void RunMorningRoutine(List<object> devices)
+        {
+            foreach(object device in devices)
+            {
+                if (device is Washer)
+                {
+                    Washer washer = (Washer)device;
+                    washer.StartWash();
+                    washer.StopWash();
+                }
+                else if (device is Refrigerator)
+                {
+                    Refrigerator refrigerator = (Refrigerator)device;
+                    refrigerator.StartCooling();
+                    refrigerator.StopCooling();
+                }
+                else if (device is Oven)
+                {
+                    Oven oven = (Oven)device;
+                    oven.StartHeating();
+                    oven.StopHeating();
+                }
+                else if (device is RobotVacuum)
+                {
+                    RobotVacuum robotVacuum = (RobotVacuum)device;
+                    robotVacuum.StartCleaning();
+                    robotVacuum.StopCleaning();
+                }
+            }
         }
     }
 }
