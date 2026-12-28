@@ -21,6 +21,12 @@
             oven.StartHeating();
             oven.StopHeating();
             oven.PrintHeatingEnergy();
+
+            RobotVacuum robotVacuum = new RobotVacuum("Xiaomi", 80);
+
+            robotVacuum.StartCleaning();
+            robotVacuum.StopCleaning();
+            robotVacuum.PrintCleaningEnergy();
         }
     }
 }
