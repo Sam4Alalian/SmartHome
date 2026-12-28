@@ -4,7 +4,11 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            Washer washer = new Washer("LG", 8);
+
+            washer.StartWash();
+            washer.StopWash();
+            washer.PrintWashEnergy();
         }
     }
 }
