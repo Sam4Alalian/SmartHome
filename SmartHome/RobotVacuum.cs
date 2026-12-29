@@ -34,11 +34,5 @@ namespace SmartHome
         {
             return 0.4;
         }
-
-
-        public void PrintCleaningEnergy()
-        {
-            Console.WriteLine($"{Brand} vacuum has a daily consumption of 0.4 kWh!");
-        }
     }
 }

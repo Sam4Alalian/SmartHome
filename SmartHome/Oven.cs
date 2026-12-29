@@ -34,10 +34,5 @@ namespace SmartHome
         {
             return 2.5;
         }
-
-        public void PrintHeatingEnergy()
-        {
-            Console.WriteLine($"{Brand} oven has a daily consumption of 2.5 kWh!");
-        }
     }
 }

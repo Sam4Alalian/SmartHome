@@ -28,11 +28,5 @@ namespace SmartHome
         {
             return 0.3;
         }
-
-
-        public void PrintBrewingEnergy()
-        {
-            Console.WriteLine($"{Brand} coffee machine has a daily consumption of 0.3 kWh!");
-        }
     }
 }

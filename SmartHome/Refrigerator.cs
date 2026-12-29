@@ -34,10 +34,5 @@ namespace SmartHome
         {
             return 3.6;
         }
-
-        public void PrintCoolingEnergy()
-        {
-            Console.WriteLine($"{Brand} refrigerator has a daily consumption of 3.6 kWh!");
-        }
     }
 }

@@ -28,10 +28,5 @@ namespace SmartHome
         {
             return 1.2;
         }
-
-        public void PrintWashEnergy()
-        {
-            Console.WriteLine($"{Brand} washer has a daily consumption of 1.2 kWh!");
-        }
     }
 }

@@ -13,3 +13,12 @@ RunMorningRoutine(devices); - ReportAllEnergy(devices);
 
 - Vilken metod kunde du ta bort ur en subklass och fortfarande anropa? Varifrån kommer den kod som körs då?
 I could remove TurnOff() and the same behaviour will stay because the classes inherit the implementation from the base class Appliance
+
+- Varför går device.TurnOn() att kompilera nu när det inte fungerade i del 2?
+Because device is now declared as Appliance, and TurnOn is implemented in that base class.
+
+- Du använder samma anrop i varje varv. Vad avgör vilken metod som körs?
+The type of object determines which overriden method is executed.
+
+- Vilken kod kunde du ta bort ur morgonrutinen och rapporten?
+All the if/else we had and explicit casts.
