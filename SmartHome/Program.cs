@@ -18,6 +18,7 @@
             devices.Add(refrigerator);
             devices.Add(oven);
             devices.Add(robotVacuum);
+            devices.Add(new CoffeeMachine("Moccamaster", 6));
 
             RunMorningRoutine(devices);
             ReportAllEnergy(devices);
@@ -51,6 +52,12 @@
                     robotVacuum.StartCleaning();
                     robotVacuum.StopCleaning();
                 }
+                else if (device is CoffeeMachine)
+                {
+                    CoffeeMachine coffeeMachine = (CoffeeMachine)device;
+                    coffeeMachine.StartBrewing();
+                    coffeeMachine.StopBrewing();
+                }
             }
         }
 
@@ -76,6 +83,11 @@
                 {
                     RobotVacuum robotVacuum = (RobotVacuum)device;
                     robotVacuum.PrintCleaningEnergy();
+                }
+                else if (device is CoffeeMachine)
+                {
+                    CoffeeMachine coffeeMachine = (CoffeeMachine)device;
+                    coffeeMachine.PrintBrewingEnergy();
                 }
             }
         }
