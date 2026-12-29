@@ -15,12 +15,12 @@ namespace SmartHome
             BatteryLevel = batteryLevel;
         }
 
-        public void StartCleaning()
+        public void TurnOn()
         {
             Console.WriteLine($"{Brand} vacuum has started cleaning!");
         }
 
-        public void StopCleaning()
+        public void TurnOff()
         {
             Console.WriteLine($"{Brand} vacuum has stopped cleaning!");
         }
