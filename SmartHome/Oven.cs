@@ -15,12 +15,12 @@ namespace SmartHome
             MaxTemperature = maxTemperature;
         }
 
-        public void TurnOn()
+        public void StartHeating()
         {
             Console.WriteLine($"{Brand} oven has started heating!");
         }
 
-        public void TurnOff()
+        public void StopHeating()
         {
             Console.WriteLine($"{Brand} oven has stopped heating!");
         }

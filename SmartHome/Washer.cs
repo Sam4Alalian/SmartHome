@@ -15,12 +15,12 @@ namespace SmartHome
             CapacityKg = capacityKg;
         }
 
-        public void TurnOn()
+        public void StartWash()
         {
             Console.WriteLine($"{Brand} washer has started!");
         }
 
-        public void TurnOff()
+        public void StopWash()
         {
             Console.WriteLine($"{Brand} washer has stopped!");
         }

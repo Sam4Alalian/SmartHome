@@ -15,12 +15,12 @@ namespace SmartHome
             Temperature = temperature;
         }
 
-        public void TurnOn()
+        public void StartCooling()
         {
             Console.WriteLine($"{Brand} refrigerator has started cooling!");
         }
 
-        public void TurnOff()
+        public void StopCooling()
         {
             Console.WriteLine($"{Brand} refrigerator has stopped cooling!");
         }

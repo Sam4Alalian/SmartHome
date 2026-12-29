@@ -28,8 +28,36 @@
         {
             foreach(object device in devices)
             {
-                device.TurnOn();
-                device.TurnOff();
+                if (device is Washer)
+                {
+                    Washer washer = (Washer)device;
+                    washer.StartWash();
+                    washer.StopWash();
+                }
+                else if (device is Refrigerator)
+                {
+                    Refrigerator refrigerator = (Refrigerator)device;
+                    refrigerator.StartCooling();
+                    refrigerator.StopCooling();
+                }
+                else if (device is Oven)
+                {
+                    Oven oven = (Oven)device;
+                    oven.StartHeating();
+                    oven.StopHeating();
+                }
+                else if (device is RobotVacuum)
+                {
+                    RobotVacuum robotVacuum = (RobotVacuum)device;
+                    robotVacuum.StartCleaning();
+                    robotVacuum.StopCleaning();
+                }
+                else if (device is CoffeeMachine)
+                {
+                    CoffeeMachine coffeeMachine = (CoffeeMachine)device;
+                    coffeeMachine.StartBrewing();
+                    coffeeMachine.StopBrewing();
+                }
             }
         }
 
