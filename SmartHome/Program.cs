@@ -12,33 +12,21 @@
 
             RobotVacuum robotVacuum = new RobotVacuum("Xiaomi", "Living room", 80);
 
-            List<Appliance> devices = new();
+            SmartHomeController smartHomeController = new SmartHomeController();
 
-            devices.Add(washer);
-            devices.Add(refrigerator);
-            devices.Add(oven);
-            devices.Add(robotVacuum);
-            devices.Add(new CoffeeMachine("Moccamaster", "Kitchen", 6));
+            smartHomeController.AddDevice(washer);
+            smartHomeController.AddDevice(refrigerator);
+            smartHomeController.AddDevice(oven);
+            smartHomeController.AddDevice(robotVacuum);
+            smartHomeController.AddDevice(new CoffeeMachine("Moccamaster", "Kitchen", 6));
 
-            RunMorningRoutine(devices);
-            ReportAllEnergy(devices);
-        }
-
-        static void RunMorningRoutine(List<Appliance> devices)
-        {
-            foreach(Appliance device in devices)
-            {
-                device.TurnOn();
-                device.TurnOff();
-            }
-        }
-
-        static void ReportAllEnergy(List<Appliance> devices)
-        {
-            foreach (Appliance device in devices)
-            {
-                Console.WriteLine($"{device.GetInfo()}, Energy usage: {device.GetDailyEnergyUsage()} kWh per day");
-            }
+            smartHomeController.PrintStatusReport();
+            smartHomeController.TurnOnAll();
+            smartHomeController.PrintStatusReport();
+            smartHomeController.GetTotalDailyEnergyUsage();
+            Console.WriteLine($"Total daily energy usage: {smartHomeController.GetTotalDailyEnergyUsage():F1} kWh");
+            smartHomeController.TurnOffAll();
+            smartHomeController.PrintStatusReport();
         }
     }
 }
