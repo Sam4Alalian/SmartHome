@@ -4,7 +4,7 @@
     {
         static void Main(string[] args)
         {
-            Washer washer = new Washer("LG", 8);
+            Washer washer = new Washer("LG", "Laundry room", 8);
 
             Refrigerator refrigerator = new Refrigerator("Samsung", 4);
 

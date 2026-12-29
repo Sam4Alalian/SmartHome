@@ -4,25 +4,19 @@ using System.Text;
 
 namespace SmartHome
 {
-    public class Washer
+    public class Washer : Appliance
     {
-        public string Brand { get; set; }
-        public int CapacityKg { get; set; }
+        public int CapacityKg { get; }
 
-        public Washer(string brand, int capacityKg)
+        public Washer(string brand, string room, int capacityKg) : base(brand, room)
         {
-            Brand = brand;
             CapacityKg = capacityKg;
         }
 
-        public void TurnOn()
+        public override void TurnOn()
         {
+            base.TurnOn();
             Console.WriteLine($"{Brand} washer has started!");
-        }
-
-        public void TurnOff()
-        {
-            Console.WriteLine($"{Brand} washer has stopped!");
         }
 
         public void PrintWashEnergy()
