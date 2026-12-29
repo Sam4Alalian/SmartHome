@@ -22,3 +22,8 @@ The type of object determines which overriden method is executed.
 
 - Vilken kod kunde du ta bort ur morgonrutinen och rapporten?
 All the if/else we had and explicit casts.
+
+-A protected constructor can be accessed by sub classes, while private cannot be accessed.
+
+- Varför passar virtual för GetInfo() och abstract för GetDailyEnergyUsage()?
+Because alla appliances share common info (brand and room), while GetDailyEnergyUsage should be abstract because each appliance has it's own consumption and every class must implement it.
