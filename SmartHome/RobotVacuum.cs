@@ -4,26 +4,37 @@ using System.Text;
 
 namespace SmartHome
 {
-    public class RobotVacuum
+    public class RobotVacuum : Appliance
     {
-        public string Brand { get; set; }
         public int BatteryLevel { get; set; }
 
-        public RobotVacuum(string brand, int batteryLevel)
+        public RobotVacuum(string brand, string room, int batteryLevel) : base(brand, room)
         {
-            Brand = brand;
             BatteryLevel = batteryLevel;
         }
 
-        public void TurnOn()
+        public override void TurnOn()
         {
+            base.TurnOn();
             Console.WriteLine($"{Brand} vacuum has started cleaning!");
         }
 
-        public void TurnOff()
+        public override void TurnOff()
         {
+            base.TurnOff();
             Console.WriteLine($"{Brand} vacuum has stopped cleaning!");
         }
+
+        public override string GetInfo()
+        {
+            return $"{base.GetInfo()}, Battery level: {BatteryLevel}%";
+        }
+
+        public override double GetDailyEnergyUsage()
+        {
+            return 0.4;
+        }
+
 
         public void PrintCleaningEnergy()
         {

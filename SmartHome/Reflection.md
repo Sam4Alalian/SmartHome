@@ -10,3 +10,6 @@ RunMorningRoutine(devices); - ReportAllEnergy(devices);
 - When changing all start and stop methods to turn on and off and calling it directly from device the program doesn't compile because it's still checking the declared type which is still object.
 
 - Without calling base.TurnOn(), only the overriden method excutes, so IsOn remains false.
+
+- Vilken metod kunde du ta bort ur en subklass och fortfarande anropa? Varifrån kommer den kod som körs då?
+I could remove TurnOff() and the same behaviour will stay because the classes inherit the implementation from the base class Appliance

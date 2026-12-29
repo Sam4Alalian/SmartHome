@@ -6,11 +6,11 @@
         {
             Washer washer = new Washer("LG", "Laundry room", 8);
 
-            Refrigerator refrigerator = new Refrigerator("Samsung", 4);
+            Refrigerator refrigerator = new Refrigerator("Samsung", "Kitchen", 4);
 
-            Oven oven = new Oven("Electrolux", 250);
+            Oven oven = new Oven("Electrolux", "Kitchen", 250);
 
-            RobotVacuum robotVacuum = new RobotVacuum("Xiaomi", 80);
+            RobotVacuum robotVacuum = new RobotVacuum("Xiaomi", "Living room", 80);
 
             List<object> devices = new();
 
@@ -18,7 +18,7 @@
             devices.Add(refrigerator);
             devices.Add(oven);
             devices.Add(robotVacuum);
-            devices.Add(new CoffeeMachine("Moccamaster", 6));
+            devices.Add(new CoffeeMachine("Moccamaster", "Kitchen", 6));
 
             RunMorningRoutine(devices);
             ReportAllEnergy(devices);

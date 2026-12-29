@@ -4,25 +4,35 @@ using System.Text;
 
 namespace SmartHome
 {
-    public class Oven
+    public class Oven : Appliance
     {
-        public string Brand { get; set; }
         public int MaxTemperature { get; set; }
 
-        public Oven(string brand, int maxTemperature)
+        public Oven(string brand, string room, int maxTemperature) : base(brand, room)
         {
-            Brand = brand;
             MaxTemperature = maxTemperature;
         }
 
-        public void TurnOn()
+        public override void TurnOn()
         {
+            base.TurnOn();
             Console.WriteLine($"{Brand} oven has started heating!");
         }
 
-        public void TurnOff()
+        public override void TurnOff()
         {
+            base.TurnOff();
             Console.WriteLine($"{Brand} oven has stopped heating!");
+        }
+
+        public override string GetInfo()
+        {
+            return $"{base.GetInfo()}, Max temperature: {MaxTemperature}";
+        }
+
+        public override double GetDailyEnergyUsage()
+        {
+            return 2.5;
         }
 
         public void PrintHeatingEnergy()
