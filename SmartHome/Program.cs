@@ -29,6 +29,8 @@
             Console.WriteLine($"Total daily energy usage: {smartHomeController.GetTotalDailyEnergyUsage():F1} kWh");
             smartHomeController.TurnOffAll();
             smartHomeController.PrintStatusReport();
+
+            smartHomeController.ScheduleAllSchedulableDevices(DateTime.Now.AddHours(2));
         }
     }
 }

@@ -34,3 +34,7 @@ Because we can use the number in different places for different functionalities 
 - Adding gaming console class was easy because controller uses Appliance base class, I only need to create a new class and register it in main.
 
 - Next run has a private setter so it will get a compilation error if we try to assign it outside of the class
+
+- (Appliance device in _devices) device.Schedule(time); doesn't work in SmartHomeController because the subclacces implement the method required by the interface, not from the base class.
+
+- Checking the interface inside SmartHomeController using is reduces duplicate code and make the controller easier to maintain and extend.

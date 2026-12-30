@@ -48,5 +48,16 @@ namespace SmartHome
 
             return total;
         }
+
+        public void ScheduleAllSchedulableDevices(DateTime time)
+        {
+            foreach (Appliance device in _devices)
+            {
+                if (device is ISchedulable schedulableDevice)
+                {
+                    schedulableDevice.Schedule(time);
+                }
+            }
+        }
     }
 }
