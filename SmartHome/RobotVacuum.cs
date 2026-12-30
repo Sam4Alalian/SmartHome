@@ -4,9 +4,10 @@ using System.Text;
 
 namespace SmartHome
 {
-    public class RobotVacuum : Appliance
+    public class RobotVacuum : Appliance, ISchedulable
     {
         public int BatteryLevel { get; set; }
+        public DateTime? NextRun { get; private set; }
 
         public RobotVacuum(string brand, string room, int batteryLevel) : base(brand, room)
         {
@@ -33,6 +34,19 @@ namespace SmartHome
         public override double GetDailyEnergyUsage()
         {
             return 0.4;
+        }
+
+        public void Schedule(DateTime time)
+        {
+            if (time <= DateTime.Now)
+            {
+                throw new ArgumentOutOfRangeException(nameof(time), "Scheduled time must be in the future.");
+            }
+            else
+            {
+                NextRun = time;
+                Console.WriteLine($"{time} for {Brand} vacuum has been assigned as a start time!");
+            }
         }
     }
 }

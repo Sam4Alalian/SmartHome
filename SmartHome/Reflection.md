@@ -32,3 +32,5 @@ Because alla appliances share common info (brand and room), while GetDailyEnergy
 Because we can use the number in different places for different functionalities such as showing the monthly bill.
 
 - Adding gaming console class was easy because controller uses Appliance base class, I only need to create a new class and register it in main.
+
+- Next run has a private setter so it will get a compilation error if we try to assign it outside of the class

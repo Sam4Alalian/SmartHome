@@ -4,9 +4,10 @@ using System.Text;
 
 namespace SmartHome
 {
-    public class Washer : Appliance
+    public class Washer : Appliance, ISchedulable
     {
         public int CapacityKg { get; }
+        public DateTime? NextRun { get; private set; }
 
         public Washer(string brand, string room, int capacityKg) : base(brand, room)
         {
@@ -27,6 +28,19 @@ namespace SmartHome
         public override double GetDailyEnergyUsage()
         {
             return 1.2;
+        }
+
+        public void Schedule(DateTime time)
+        {
+            if (time <= DateTime.Now)
+            {
+                throw new ArgumentOutOfRangeException(nameof(time), "Scheduled time must be in the future.");
+            }
+            else
+            {
+                NextRun = time;
+                Console.WriteLine($"{time} for {Brand} washer has been assigned as a start time!");
+            }
         }
     }
 }
